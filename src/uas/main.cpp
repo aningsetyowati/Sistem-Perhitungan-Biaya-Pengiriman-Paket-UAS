@@ -1,64 +1,16 @@
 #include "PaketReguler.h"
 #include "PaketPrioritas.h"
 #include "PengirimanManager.h"
+#include <cctype>
 #include <iostream>
 #include <limits>
 #include <memory>
 #include <string>
-
-namespace {
-double bacaAngka(const std::string& label) {
-    double x;
-    while (true) {
-        std::cout << label;
-        if (std::cin >> x) return x;
-        std::cout << "Input harus berupa angka. Coba lagi.\n";
-        std::cin.clear(); std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    }
+namespace{
+double angka(const std::string&label){double x;while(true){std::cout<<label;if(std::cin>>x)return x;std::cout<<"Input harus berupa angka. Coba lagi.\n";std::cin.clear();std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');}}
+std::string teks(const std::string&label){std::string s;std::cout<<label;std::getline(std::cin>>std::ws,s);return s;}
+bool yaTidak(const std::string&label){while(true){char c;std::cout<<label;if(std::cin>>c){c=static_cast<char>(std::toupper(static_cast<unsigned char>(c)));if(c=='Y')return true;if(c=='N')return false;}std::cout<<"Masukkan Y atau N.\n";std::cin.clear();std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');}}
+void tambah(PengirimanManager&m){try{auto no=teks("Nomor paket: ");auto penerima=teks("Nama penerima: ");auto zona=teks("Zona (A/B/C): ");double nilai=angka("Nilai barang (Rp): "),berat=angka("Berat aktual (kg): "),p=angka("Panjang (cm): "),l=angka("Lebar (cm): "),t=angka("Tinggi (cm): ");int layanan=static_cast<int>(angka("Layanan (1 Reguler, 2 Prioritas): "));bool asuransi=yaTidak("Gunakan asuransi? (Y/N): ");std::unique_ptr<Paket>obj;if(layanan==1)obj=std::make_unique<PaketReguler>(no,penerima,zona,nilai,berat,p,l,t,asuransi);else if(layanan==2)obj=std::make_unique<PaketPrioritas>(no,penerima,zona,nilai,berat,p,l,t,asuransi);else{std::cout<<"Pilihan layanan tidak valid.\n";return;}if(m.tambah(std::move(obj)))std::cout<<"Paket berhasil ditambahkan.\n";else std::cout<<"Nomor paket sudah digunakan.\n";}catch(const std::exception&e){std::cout<<"Data ditolak: "<<e.what()<<"\n";}}
+void ubah(PengirimanManager&m){auto*p=m.cari(teks("Nomor paket yang diubah: "));if(!p){std::cout<<"Paket tidak ditemukan.\n";return;}try{auto penerima=teks("Nama penerima baru: "),zona=teks("Zona baru (A/B/C): ");double nilai=angka("Nilai barang baru: "),berat=angka("Berat aktual baru: "),pj=angka("Panjang baru: "),l=angka("Lebar baru: "),t=angka("Tinggi baru: ");bool a=yaTidak("Gunakan asuransi? (Y/N): ");p->ubahData(penerima,zona,nilai,berat,pj,l,t,a);std::cout<<"Data paket berhasil diubah.\n";}catch(const std::exception&e){std::cout<<"Perubahan ditolak: "<<e.what()<<"\n";}}
 }
-std::string bacaTeks(const std::string& label) {
-    std::string s; std::cout << label; std::getline(std::cin >> std::ws, s); return s;
-}
-void tambahPaket(PengirimanManager& m) {
-    try {
-        std::string no=bacaTeks("Nomor paket: ");
-        std::string penerima=bacaTeks("Nama penerima: ");
-        std::string zona=bacaTeks("Zona (A/B/C): ");
-        double nilai=bacaAngka("Nilai barang (Rp): ");
-        double berat=bacaAngka("Berat aktual (kg): ");
-        double p=bacaAngka("Panjang (cm): "), l=bacaAngka("Lebar (cm): "), t=bacaAngka("Tinggi (cm): ");
-        int layanan=static_cast<int>(bacaAngka("Layanan (1 Reguler, 2 Prioritas): "));
-        std::unique_ptr<Paket> paket;
-        if (layanan==1) paket=std::make_unique<PaketReguler>(no,penerima,zona,nilai,berat,p,l,t);
-        else if (layanan==2) paket=std::make_unique<PaketPrioritas>(no,penerima,zona,nilai,berat,p,l,t);
-        else { std::cout << "Pilihan layanan tidak valid.\n"; return; }
-        if (!m.tambah(std::move(paket))) std::cout << "Nomor paket sudah digunakan.\n";
-        else std::cout << "Paket berhasil ditambahkan.\n";
-    } catch (const std::exception& e) { std::cout << "Data ditolak: " << e.what() << '\n'; }
-}
-}
-int main() {
-    PengirimanManager manager;
-    int pilihan=0;
-    do {
-        std::cout << "\n=== SISTEM PENGIRIMAN PAKET (UAS) ===\n"
-                  << "1. Tambah paket\n2. Tampilkan semua\n3. Cari paket\n"
-                  << "4. Ubah status\n5. Hapus paket\n6. Rekapitulasi\n0. Keluar\n";
-        pilihan=static_cast<int>(bacaAngka("Pilih menu: "));
-        if (pilihan==1) tambahPaket(manager);
-        else if (pilihan==2) manager.tampilkanSemua();
-        else if (pilihan==3) {
-            auto* p=manager.cari(bacaTeks("Nomor paket: "));
-            if (p) p->tampilkan(); else std::cout << "Paket tidak ditemukan.\n";
-        } else if (pilihan==4) {
-            auto* p=manager.cari(bacaTeks("Nomor paket: "));
-            if (p) p->setStatus(bacaTeks("Status baru: "));
-            else std::cout << "Paket tidak ditemukan.\n";
-        } else if (pilihan==5) {
-            if (manager.hapus(bacaTeks("Nomor paket: "))) std::cout << "Paket dihapus.\n";
-            else std::cout << "Paket tidak ditemukan.\n";
-        } else if (pilihan==6) manager.rekap();
-        else if (pilihan!=0) std::cout << "Menu tidak tersedia.\n";
-    } while (pilihan!=0);
-    std::cout << "Program selesai.\n";
-}
+int main(){PengirimanManager m;int pilih;do{std::cout<<"\n=== SISTEM PENGIRIMAN PAKET UAS ===\n1 Tambah paket\n2 Tampilkan semua\n3 Cari paket\n4 Ubah data paket\n5 Ubah status\n6 Hapus paket\n7 Filter status\n8 Rekapitulasi\n0 Keluar\n";pilih=static_cast<int>(angka("Pilih menu: "));if(pilih==1)tambah(m);else if(pilih==2)m.tampilkanSemua();else if(pilih==3){auto*p=m.cari(teks("Nomor paket: "));if(p)p->tampilkan();else std::cout<<"Paket tidak ditemukan.\n";}else if(pilih==4)ubah(m);else if(pilih==5){auto*p=m.cari(teks("Nomor paket: "));if(p){try{p->setStatus(teks("Status baru: "));std::cout<<"Status diperbarui.\n";}catch(const std::exception&e){std::cout<<e.what()<<"\n";}}else std::cout<<"Paket tidak ditemukan.\n";}else if(pilih==6)std::cout<<(m.hapus(teks("Nomor paket: "))?"Paket dihapus.\n":"Paket tidak ditemukan.\n");else if(pilih==7)m.tampilkanStatus(teks("Masukkan status yang dicari: "));else if(pilih==8)m.rekap();else if(pilih!=0)std::cout<<"Menu tidak tersedia.\n";}while(pilih!=0);std::cout<<"Program selesai.\n";return 0;}
