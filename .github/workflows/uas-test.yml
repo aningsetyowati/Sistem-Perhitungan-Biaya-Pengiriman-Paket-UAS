@@ -1,0 +1,26 @@
+name: Build, smoke test, and capture console output
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["assets/screenshots/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile UAS
+        run: g++ -std=c++17 -Wall -Wextra -pedantic src/uas/main.cpp src/uas/Paket.cpp src/uas/PaketReguler.cpp src/uas/PaketPrioritas.cpp src/uas/PengirimanManager.cpp -o pengiriman
+      - name: Execute tests and render console images
+        run: python3 tests/capture_console.py
+      - name: Commit console images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/screenshots/*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Tambahkan gambar hasil eksekusi UTS dan UAS"
+            git push
+          fi
