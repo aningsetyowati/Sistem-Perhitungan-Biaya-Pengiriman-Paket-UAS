@@ -16,7 +16,7 @@ public:
  double beratVolumetrik() const;
  double beratTagihan() const;
  double tarifZona() const;
- double biayaDasar() const;
+ virtual double biayaDasar() const;
  virtual double biayaPrioritas() const;
  double biayaAsuransi() const;
  double totalBiaya() const;
