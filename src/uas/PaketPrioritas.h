@@ -2,8 +2,7 @@
 #include "Paket.h"
 class PaketPrioritas : public Paket {
 public:
-    using Paket::Paket;
-    std::string getLayanan() const override;
-    double biayaDasar() const override;
-    double biayaPrioritas() const override;
+ using Paket::Paket;
+ std::string getLayanan() const override;
+ double biayaPrioritas() const override;
 };
