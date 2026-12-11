@@ -12,10 +12,79 @@ h2{color:var(--navy);margin-top:0}h3{color:var(--blue)}.grid{display:grid;grid-t
 .tile{background:#f7f9fc;padding:16px;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;margin:14px 0;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:9px;text-align:left;min-width:120px}th{background:#eaf1f8}
 pre{white-space:pre-wrap;background:#f4f7fa;padding:16px;border-radius:8px;overflow:auto}.note{background:#fff8e8;border-left:4px solid #d69a28;padding:13px}.good{background:#eef7f1;border-left:4px solid #39845b;padding:13px}
 a{color:var(--blue)}.small{font-size:.92rem;color:var(--muted)}footer{text-align:center;padding:28px;color:var(--muted)}
-</style></head><body>
+<style>
+#simulasi .app-shell{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+#simulasi .app-head{background:#153553;color:white;padding:18px 20px}
+#simulasi .app-head h3{color:white;margin:0 0 4px}
+#simulasi .app-body{padding:18px}
+#simulasi .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+#simulasi label{display:block;font-weight:650;font-size:.9rem;margin-bottom:4px}
+#simulasi input,#simulasi select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+#simulasi .actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+#simulasi button{border:0;border-radius:8px;background:#286b9f;color:#fff;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}
+#simulasi button.secondary{background:#e8eef5;color:#153553}
+#simulasi button.danger{background:#a93636}
+#simulasi button:focus,#simulasi input:focus,#simulasi select:focus{outline:3px solid #93c5fd;outline-offset:1px}
+#simulasi .status-msg{padding:10px 12px;border-radius:8px;background:#eef7f1;margin:10px 0;min-height:42px}
+#simulasi .status-msg.error{background:#fff0f0;color:#8d2525}
+#simulasi .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:15px 0}
+#simulasi .stat{background:#f4f7fa;border:1px solid var(--line);padding:12px;border-radius:9px}
+#simulasi .stat strong{display:block;font-size:1.2rem;color:#153553}
+#simulasi .table-wrap{overflow-x:auto}
+#simulasi table{display:table;min-width:720px;font-size:.9rem}
+#simulasi td,#simulasi th{min-width:unset}
+#simulasi .muted{color:var(--muted);font-size:.9rem}
+#simulasi .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+#simulasi .result-panel{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:14px}
+#simulasi .result-panel p{margin:5px 0}
+</style></style></head><body>
 <header><small>SSI1144 | ALGORITMA DAN PENGANTAR PEMROGRAMAN</small><h1>Sistem Perhitungan Biaya Pengiriman Paket</h1><p>Dokumentasi pengembangan proyek dari UTS prosedural menjadi aplikasi UAS berbasis objek (OOP), mencakup analisis, struktur program, fitur, pengujian, dan evaluasi.</p><b>VERSI UAS · C++17 · OOP</b></header>
-<nav><a href="#banding">Perbandingan</a><a href="#bukti">Bukti eksekusi</a><a href="#analisis">Analisis</a><a href="#diagram">Class & Array</a><a href="#oop">OOP</a><a href="#fitur">Fitur</a><a href="#tarif">Perhitungan</a><a href="#uji">Pengujian</a><a href="#kontribusi">Kontribusi</a><a href="#ai">AI</a><a href="#release">Release</a><a href="#refleksi">Refleksi</a><a href="#sumber">Sumber</a></nav>
-<main>
+<nav><a href="#simulasi">Demo aplikasi</a><a href="#banding">Perbandingan</a><a href="#bukti">Bukti eksekusi</a><a href="#analisis">Analisis</a><a href="#diagram">Class & Array</a><a href="#oop">OOP</a><a href="#fitur">Fitur</a><a href="#tarif">Perhitungan</a><a href="#uji">Pengujian</a><a href="#kontribusi">Kontribusi</a><a href="#ai">AI</a><a href="#release">Release</a><a href="#refleksi">Refleksi</a><a href="#sumber">Sumber</a></nav>
+<main><section id="simulasi">
+<h2>Demo Aplikasi UAS — Input dan Hasil Pengiriman Paket</h2>
+<p>Bagian ini merupakan simulasi interaktif di GitHub Pages agar pengunjung dapat mencoba input data, melihat daftar paket, mencari, mengubah, menghapus, memproses biaya, dan melihat rekapitulasi secara langsung.</p>
+<p class="note"><b>Catatan:</b> Demo berjalan di browser dan tidak menjalankan executable C++ secara langsung. Data demo disimpan pada browser yang sedang digunakan. Program utama tetap berada pada repository C++ UAS.</p>
+<div class="app-shell">
+<div class="app-head"><h3>SISTEM MANAJEMEN PENGIRIMAN PAKET VERSI 2.0</h3><div>Simulasi aplikasi · Maksimal 50 paket</div></div>
+<div class="app-body">
+<div class="two-col">
+<div>
+<h3 id="form-title">Form Input Data Paket</h3>
+<form id="package-form">
+<div class="form-grid">
+<div><label for="f-nomor">Nomor paket *</label><input id="f-nomor" required maxlength="30" placeholder="Contoh: PK-001"></div>
+<div><label for="f-penerima">Nama penerima *</label><input id="f-penerima" required maxlength="80" placeholder="Nama penerima"></div>
+<div><label for="f-zona">Zona tujuan *</label><select id="f-zona" required><option value="A">Zona A</option><option value="B">Zona B</option><option value="C">Zona C</option></select></div>
+<div><label for="f-layanan">Jenis layanan *</label><select id="f-layanan"><option value="Reguler">Reguler</option><option value="Prioritas">Prioritas</option></select></div>
+<div><label for="f-nilai">Nilai barang (Rp) *</label><input id="f-nilai" type="number" min="0" step="100" required placeholder="500000"></div>
+<div><label for="f-berat">Berat aktual (kg) *</label><input id="f-berat" type="number" min="0.01" step="0.01" required placeholder="2.5"></div>
+<div><label for="f-panjang">Panjang (cm) *</label><input id="f-panjang" type="number" min="0.01" step="0.01" required placeholder="30"></div>
+<div><label for="f-lebar">Lebar (cm) *</label><input id="f-lebar" type="number" min="0.01" step="0.01" required placeholder="20"></div>
+<div><label for="f-tinggi">Tinggi (cm) *</label><input id="f-tinggi" type="number" min="0.01" step="0.01" required placeholder="10"></div>
+<div><label for="f-asuransi">Asuransi</label><select id="f-asuransi"><option value="Tidak">Tidak</option><option value="Ya">Ya</option></select></div>
+</div>
+<div class="actions"><button type="submit" id="save-button">Tambahkan Paket</button><button type="button" class="secondary" id="cancel-edit" hidden>Batal Ubah</button><button type="reset" class="secondary">Bersihkan Form</button></div>
+</form>
+<div id="app-message" class="status-msg" role="status" aria-live="polite">Isi formulir untuk menambahkan paket baru.</div>
+</div>
+<div>
+<h3>Hasil Perhitungan Paket</h3>
+<div class="result-panel" id="calculation-result"><p class="muted">Hasil biaya akan ditampilkan setelah paket ditambahkan atau diproses.</p></div>
+<h3>Petunjuk tarif</h3>
+<ul><li>Zona A: Rp8.000/kg</li><li>Zona B: Rp12.000/kg</li><li>Zona C: Rp18.000/kg</li><li>Prioritas: tambahan 40% biaya dasar</li><li>Asuransi: 1% nilai barang, minimum Rp5.000</li><li>Berat volumetrik: P × L × T / 6000</li></ul>
+</div>
+</div>
+<hr>
+<h3>Daftar Paket Tersimpan <span class="muted" id="count-label">0/50 paket</span></h3>
+<div class="form-grid">
+<div><label for="search-number">Cari nomor paket</label><input id="search-number" placeholder="Ketik nomor paket..."></div>
+<div><label for="filter-status">Filter status</label><select id="filter-status"><option value="">Semua status</option><option>Diproses</option><option>Dikirim</option><option>Sampai Tujuan</option><option>Tertunda</option></select></div>
+</div>
+<div class="actions"><button type="button" id="show-all" class="secondary">Tampilkan Semua</button><button type="button" id="process-all">Proses / Hitung Semua</button><button type="button" id="show-recap">Tampilkan Rekapitulasi</button><button type="button" id="clear-demo" class="danger">Hapus Semua Data Demo</button></div>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Nomor Paket</th><th>Penerima</th><th>Zona</th><th>Layanan</th><th>Berat Tagihan</th><th>Status</th><th>Total Biaya</th><th>Aksi</th></tr></thead><tbody id="package-rows"><tr><td colspan="9">Belum ada data paket. Silakan isi form di atas.</td></tr></tbody></table></div>
+<div id="recap-result" class="result-panel" aria-live="polite"><b>Rekapitulasi</b><p class="muted">Belum ada data untuk direkap.</p></div>
+</div></div>
+</section>
 <section id="banding"><h2>1. Perbandingan UTS dan UAS</h2><p>UTS menghitung biaya satu paket dan melakukan rekapitulasi beberapa paket secara prosedural. UAS mengembangkan sistem menjadi aplikasi pengelolaan paket yang berjalan melalui menu berulang.</p>
 <table><tr><th>Aspek</th><th>UTS</th><th>UAS</th></tr><tr><td>Paradigma</td><td>Prosedural: variabel, struct, fungsi, percabangan, perulangan.</td><td>OOP: class, object, inheritance, polymorphism, encapsulation.</td></tr><tr><td>Data</td><td>Input diproses selama satu sesi eksekusi.</td><td>Objek paket dikelola dalam vector selama program berjalan.</td></tr><tr><td>Alur</td><td>Input langsung dan perhitungan.</td><td>Menu berulang untuk operasi CRUD dan rekap.</td></tr><tr><td>Fitur</td><td>Hitung paket dan rekap.</td><td>Tambah, tampil, cari, ubah data, ubah status, hapus, filter status, rekap.</td></tr><tr><td>Validasi</td><td>Input salah dapat menghentikan program.</td><td>Input numerik yang salah diminta ulang; data tidak valid ditolak.</td></tr></table>
 <h3>Evaluasi dan pengembangan</h3><ul><li>Data paket perlu dikelola sebagai kumpulan objek, bukan hanya variabel lokal.</li><li>Operasi pencarian, pengubahan, penghapusan, dan status ditambahkan.</li><li>Perhitungan dipisah dalam class agar mudah dipelihara.</li><li>Rekap dihitung ulang dari data aktual di vector agar konsisten setelah perubahan atau penghapusan.</li></ul>
@@ -83,4 +152,31 @@ a{color:var(--blue)}.small{font-size:.92rem;color:var(--muted)}footer{text-align
 <pre>g++ -std=c++17 -Wall -Wextra -pedantic src/uas/main.cpp src/uas/Paket.cpp src/uas/PaketReguler.cpp src/uas/PaketPrioritas.cpp src/uas/PengirimanManager.cpp -o pengiriman
 ./pengiriman</pre>
 </section>
-</main><footer>Dokumentasi Proyek UAS · SSI1144 · Sistem Perhitungan Biaya Pengiriman Paket</footer></body></html>
+</main><footer>Dokumentasi Proyek UAS · SSI1144 · Sistem Perhitungan Biaya Pengiriman Paket</footer><script>
+(function(){
+"use strict";
+const KEY="uas-pengiriman-paket-demo-v1",MAX=50;
+let packages=[],editing=null;
+const $=id=>document.getElementById(id);
+const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID",{maximumFractionDigits:0});
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||"[]");packages=Array.isArray(raw)?raw.slice(0,MAX):[]}catch(e){packages=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(packages))}catch(e){message("Browser tidak dapat menyimpan data lokal. Data hanya tersedia selama halaman terbuka.",true)}}
+function calc(p){const volum=p.panjang*p.lebar*p.tinggi/6000,charge=Math.ceil(Math.max(p.berat,volum)),rate={A:8000,B:12000,C:18000}[p.zona],base=charge*rate,priority=p.layanan==="Prioritas"?base*.4:0,insurance=p.asuransi==="Ya"?Math.max(p.nilai*.01,5000):0;return{volum,charge,base,priority,insurance,total:base+priority+insurance}}
+function message(t,error){$("app-message").textContent=t;$("app-message").classList.toggle("error",!!error)}
+function formData(){return{nomor:$("f-nomor").value.trim(),penerima:$("f-penerima").value.trim(),zona:$("f-zona").value,layanan:$("f-layanan").value,nilai:Number($("f-nilai").value),berat:Number($("f-berat").value),panjang:Number($("f-panjang").value),lebar:Number($("f-lebar").value),tinggi:Number($("f-tinggi").value),asuransi:$("f-asuransi").value,status:"Diproses"}}
+function valid(p){if(!p.nomor||!p.penerima)return"Nomor paket dan nama penerima wajib diisi.";if(!["A","B","C"].includes(p.zona))return"Zona harus A, B, atau C.";if(!Number.isFinite(p.nilai)||p.nilai<0)return"Nilai barang harus 0 atau lebih.";for(const k of ["berat","panjang","lebar","tinggi"])if(!Number.isFinite(p[k])||p[k]<=0)return"Berat dan seluruh dimensi harus lebih dari 0.";return""}
+function resetForm(){editing=null;$("package-form").reset();$("form-title").textContent="Form Input Data Paket";$("save-button").textContent="Tambahkan Paket";$("cancel-edit").hidden=true}
+function render(){const q=$("search-number").value.trim().toLowerCase(),status=$("filter-status").value;const rows=packages.filter(p=>(!q||p.nomor.toLowerCase().includes(q))&&(!status||p.status===status));$("count-label").textContent=packages.length+"/"+MAX+" paket";$("package-rows").innerHTML=rows.length?rows.map((p,i)=>{const c=calc(p);const ix=packages.indexOf(p);return"<tr><td>"+(ix+1)+"</td><td>"+esc(p.nomor)+"</td><td>"+esc(p.penerima)+"</td><td>"+esc(p.zona)+"</td><td>"+esc(p.layanan)+"</td><td>"+c.charge+" kg</td><td>"+esc(p.status)+"</td><td>"+rupiah(c.total)+"</td><td><button type='button' class='secondary' data-act='detail' data-i='"+ix+"'>Detail</button> <button type='button' class='secondary' data-act='edit' data-i='"+ix+"'>Ubah</button> <button type='button' class='danger' data-act='delete' data-i='"+ix+"'>Hapus</button></td></tr>"}).join(""):"<tr><td colspan='9'>Tidak ada paket yang sesuai pencarian/filter.</td></tr>"}
+function showDetail(p){const c=calc(p);$("calculation-result").innerHTML="<p><b>Nomor paket:</b> "+esc(p.nomor)+"</p><p><b>Berat volumetrik:</b> "+c.volum.toFixed(2)+" kg</p><p><b>Berat tagihan:</b> "+c.charge+" kg</p><p><b>Biaya dasar:</b> "+rupiah(c.base)+"</p><p><b>Tambahan prioritas:</b> "+rupiah(c.priority)+"</p><p><b>Asuransi:</b> "+rupiah(c.insurance)+"</p><hr><p><b>Total biaya:</b> "+rupiah(c.total)+"</p><p><b>Status:</b> "+esc(p.status)+"</p><label for='detail-status'>Ubah status pengiriman</label><select id='detail-status'><option"+(p.status==="Diproses"?" selected":"")+">Diproses</option><option"+(p.status==="Dikirim"?" selected":"")+">Dikirim</option><option"+(p.status==="Sampai Tujuan"?" selected":"")+">Sampai Tujuan</option><option"+(p.status==="Tertunda"?" selected":"")+">Tertunda</option></select> <button type='button' id='update-status' data-i='"+packages.indexOf(p)+"'>Simpan Status</button>"}
+$("package-form").addEventListener("submit",e=>{e.preventDefault();const p=formData(),err=valid(p);if(err){message(err,true);return}const duplicate=packages.some((x,i)=>x.nomor.toLowerCase()===p.nomor.toLowerCase()&&i!==editing);if(duplicate){message("Nomor paket sudah digunakan. Gunakan nomor yang berbeda.",true);return}if(editing!==null){p.status=packages[editing].status;packages[editing]=p;message("Data paket berhasil diubah. Perhitungan diperbarui.")}else{if(packages.length>=MAX){message("Kapasitas penuh. Maksimal 50 paket.",true);return}packages.push(p);message("Paket berhasil ditambahkan.")}save();resetForm();render();showDetail(p)});
+$("cancel-edit").addEventListener("click",resetForm);
+$("package-rows").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const i=Number(b.dataset.i),p=packages[i];if(!p)return;if(b.dataset.act==="detail")showDetail(p);if(b.dataset.act==="edit"){editing=i;for(const [id,key] of [["f-nomor","nomor"],["f-penerima","penerima"],["f-zona","zona"],["f-layanan","layanan"],["f-nilai","nilai"],["f-berat","berat"],["f-panjang","panjang"],["f-lebar","lebar"],["f-tinggi","tinggi"],["f-asuransi","asuransi"]])$(id).value=p[key];$("form-title").textContent="Ubah Data Paket";$("save-button").textContent="Simpan Perubahan";$("cancel-edit").hidden=false;message("Ubah data lalu pilih Simpan Perubahan.")}if(b.dataset.act==="delete"){if(confirm("Hapus paket "+p.nomor+"?")){packages.splice(i,1);save();render();message("Paket berhasil dihapus.");$("calculation-result").innerHTML="<p class='muted'>Pilih paket untuk melihat perhitungan.</p>"}}});
+$("calculation-result").addEventListener("click",e=>{if(e.target.id==="update-status"){const p=packages[Number(e.target.dataset.i)];if(p){p.status=$("detail-status").value;save();render();showDetail(p);message("Status pengiriman berhasil diperbarui.")}}});
+$("search-number").addEventListener("input",render);$("filter-status").addEventListener("change",render);$("show-all").addEventListener("click",()=>{$("search-number").value="";$("filter-status").value="";render()});
+$("process-all").addEventListener("click",()=>{if(!packages.length){$("calculation-result").textContent="Belum ada data untuk dihitung.";message("Tambahkan paket terlebih dahulu.",true);return}const total=packages.reduce((a,p)=>a+calc(p).total,0);$("calculation-result").innerHTML="<p><b>Proses perhitungan selesai.</b></p><p>Jumlah paket: "+packages.length+"</p><p>Total pendapatan: "+rupiah(total)+"</p><p>Setiap rincian biaya dapat dilihat melalui tombol Detail.</p>";message("Seluruh "+packages.length+" paket berhasil diproses.")});
+$("show-recap").addEventListener("click",()=>{if(!packages.length){$("recap-result").innerHTML="<b>Rekapitulasi</b><p>Belum ada data. Tambahkan paket terlebih dahulu.</p>";return}const r={A:0,B:0,C:0,Reguler:0,Prioritas:0,actual:0,charge:0,volum:0,insurance:0,revenue:0,top:null};packages.forEach(p=>{const c=calc(p);r[p.zona]++;r[p.layanan]++;r.actual+=p.berat;r.charge+=c.charge;if(c.volum>p.berat)r.volum++;r.insurance+=c.insurance;r.revenue+=c.total;if(!r.top||c.total>r.top.total)r.top={nomor:p.nomor,total:c.total}});$("recap-result").innerHTML="<b>Rekapitulasi Pengiriman</b><div class='stats'><div class='stat'><strong>"+packages.length+"</strong>Total paket</div><div class='stat'><strong>"+r.volum+"</strong>Paket volumetrik</div><div class='stat'><strong>"+r.charge.toFixed(2)+" kg</strong>Total berat tagihan</div><div class='stat'><strong>"+rupiah(r.revenue)+"</strong>Total pendapatan</div></div><p>Zona A/B/C: "+r.A+" / "+r.B+" / "+r.C+"</p><p>Reguler/Prioritas: "+r.Reguler+" / "+r.Prioritas+"</p><p>Total berat aktual: "+r.actual.toFixed(2)+" kg</p><p>Total asuransi: "+rupiah(r.insurance)+"</p><p>Biaya tertinggi: "+esc(r.top.nomor)+" ("+rupiah(r.top.total)+")</p>"});
+$("clear-demo").addEventListener("click",()=>{if(confirm("Hapus semua data demo yang tersimpan pada browser ini?")){packages=[];save();render();resetForm();$("calculation-result").innerHTML="<p class='muted'>Hasil biaya akan ditampilkan setelah paket ditambahkan atau diproses.</p>";$("recap-result").innerHTML="<b>Rekapitulasi</b><p class='muted'>Belum ada data untuk direkap.</p>";message("Semua data demo pada browser ini sudah dibersihkan.")}});
+load();render();
+})();
+</script></body></html>
