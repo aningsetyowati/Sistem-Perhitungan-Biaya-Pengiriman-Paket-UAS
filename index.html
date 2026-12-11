@@ -35,7 +35,7 @@ a{color:var(--blue)}.small{font-size:.92rem;color:var(--muted)}footer{text-align
 <h3>Batasan sistem</h3><ul><li>Data disimpan di memori (vector) selama program berjalan; belum menggunakan database.</li><li>Data hilang ketika program ditutup.</li><li>Status berupa teks yang dimasukkan petugas.</li><li>Aplikasi berjalan melalui terminal/console, bukan aplikasi web transaksi.</li></ul>
 <h3>Alur input – proses – output</h3><table><tr><th>Input</th><th>Proses</th><th>Output</th></tr><tr><td>Data paket dan layanan</td><td>Validasi, hitung volumetrik, berat tagihan, tarif, tambahan prioritas, asuransi</td><td>Rincian dan total biaya</td></tr><tr><td>Nomor paket / status</td><td>Cari objek dalam vector, lalu tampilkan atau perbarui</td><td>Detail paket / status baru</td></tr><tr><td>Seluruh objek paket</td><td>Akumulasi jumlah zona/layanan, berat, asuransi, pendapatan, biaya tertinggi</td><td>Laporan rekapitulasi</td></tr></table>
 </section>
-<section id="diagram"><h2>3. Class Diagram dan Pengelolaan Array</h2><pre>                 Paket (parent / abstract)
+<section id="diagram"><h2>3. Class Diagram dan Pengelolaan Array</h2><p>Diagram visual memperlihatkan inheritance dari Paket ke PaketReguler dan PaketPrioritas, serta hubungan PengirimanManager sebagai pengelola kumpulan objek.</p><img src="assets/diagrams/class-diagram-uas.svg" alt="Class diagram Paket, PaketReguler, PaketPrioritas, dan PengirimanManager" style="display:block;width:100%;height:auto;border:1px solid #dce5ee;border-radius:10px;margin:16px 0"><pre>                 Paket (parent / abstract)
   atribut: nomor, penerima, zona, nilaiBarang, beratAktual,
            panjang, lebar, tinggi, asuransi, status
   method: beratVolumetrik(), beratTagihan(), biayaDasar(),
