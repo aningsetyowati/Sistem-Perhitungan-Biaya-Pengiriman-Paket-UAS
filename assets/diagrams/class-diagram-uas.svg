@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Class diagram Sistem Manajemen Pengiriman Paket Versi 2.0</title>
+<desc id="desc">Paket sebagai parent class diturunkan menjadi PaketReguler dan PaketPrioritas. PengirimanManager mengelola kumpulan objek Paket.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#284b68" stroke-width="1.6"/></marker><marker id="diamond" markerWidth="14" markerHeight="14" refX="2" refY="7" orient="auto"><path d="M2 7 L8 2 L14 7 L8 12 Z" fill="#fff" stroke="#284b68" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="760" rx="24" fill="#f4f7fb"/>
+<g font-family="Arial,sans-serif" fill="#17324d">
+<rect x="390" y="45" width="420" height="300" rx="16" fill="#fff" stroke="#286b9f" stroke-width="3"/>
+<path d="M390 100 H810" stroke="#286b9f" stroke-width="2"/>
+<text x="600" y="82" text-anchor="middle" font-size="27" font-weight="bold">Paket (Parent / Abstract)</text>
+<text x="420" y="135" font-size="18" font-weight="bold">Atribut</text>
+<text x="420" y="165" font-size="16">nomor, penerima, zona, status</text>
+<text x="420" y="192" font-size="16">nilaiBarang, beratAktual, dimensi</text>
+<text x="420" y="219" font-size="16">asuransi</text>
+<path d="M410 239 H790" stroke="#dce5ee"/>
+<text x="420" y="270" font-size="18" font-weight="bold">Method</text>
+<text x="420" y="298" font-size="16">beratVolumetrik(), beratTagihan()</text>
+<text x="420" y="324" font-size="16">biayaDasar(), biayaAsuransi(), totalBiaya()</text>
+
+<rect x="65" y="440" width="350" height="210" rx="16" fill="#fff" stroke="#39845b" stroke-width="3"/>
+<path d="M65 495 H415" stroke="#39845b" stroke-width="2"/>
+<text x="240" y="477" text-anchor="middle" font-size="25" font-weight="bold">PaketReguler</text>
+<text x="95" y="535" font-size="17">Child class dari Paket</text>
+<text x="95" y="570" font-size="17">getLayanan() = Reguler</text>
+<text x="95" y="605" font-size="17">Menggunakan tarif reguler</text>
+
+<rect x="785" y="440" width="350" height="210" rx="16" fill="#fff" stroke="#b7791f" stroke-width="3"/>
+<path d="M785 495 H1135" stroke="#b7791f" stroke-width="2"/>
+<text x="960" y="477" text-anchor="middle" font-size="25" font-weight="bold">PaketPrioritas</text>
+<text x="815" y="535" font-size="17">Child class dari Paket</text>
+<text x="815" y="570" font-size="17">getLayanan() = Prioritas</text>
+<text x="815" y="605" font-size="17">biayaPrioritas() = 40% biaya dasar</text>
+
+<rect x="425" y="440" width="350" height="245" rx="16" fill="#fff" stroke="#7656a5" stroke-width="3"/>
+<path d="M425 495 H775" stroke="#7656a5" stroke-width="2"/>
+<text x="600" y="477" text-anchor="middle" font-size="25" font-weight="bold">PengirimanManager</text>
+<text x="455" y="535" font-size="17">vector&lt;unique_ptr&lt;Paket&gt;&gt;</text>
+<text x="455" y="570" font-size="17">tambah(), cari(), hapus()</text>
+<text x="455" y="605" font-size="17">tampilkanSemua(), prosesSemua()</text>
+<text x="455" y="640" font-size="17">tampilkanStatus(), rekap()</text>
+<path d="M470 345 L240 440" stroke="#284b68" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M730 345 L960 440" stroke="#284b68" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M600 440 L600 370" stroke="#284b68" stroke-width="2.5" marker-start="url(#diamond)"/>
+<text x="600" y="725" text-anchor="middle" font-size="16" fill="#52677b">Inheritance: PaketReguler / PaketPrioritas • Pengelolaan koleksi: PengirimanManager</text>
+</g></svg>
