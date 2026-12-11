@@ -5,9 +5,12 @@ Repository ini memuat dokumentasi proyek UTS dan pengembangan UAS pada studi kas
 ## Komponen repository
 - `index.html`: GitHub Pages dokumentasi UTS dan UAS.
 - `src/uas/`: implementasi C++17 berbasis OOP.
-- `docs/uas/pengujian.md`: skenario pengujian UAS.
-- `tests/capture_console.py`: smoke test dan pembuat gambar keluaran terminal dari program yang dijalankan.
-- `assets/screenshots/`: bukti output terminal eksekusi UTS dan UAS.
+- `docs/uas/pengujian.md`: skenario dan ringkasan hasil pengujian UAS.
+- `docs/uas/kontribusi-anggota.md`: uraian kontribusi dan bukti yang perlu dilampirkan.
+- `docs/uas/penggunaan-ai.md`: tujuan, prompt, hasil, dan verifikasi penggunaan AI.
+- `docs/uas/release.md`: catatan versi UTS dan UAS.
+- `tests/capture_console.py`: smoke test 10 objek, kondisi kosong, kapasitas penuh, dan pembuat gambar keluaran terminal.
+- `assets/screenshots/`: bukti output terminal UTS dan UAS.
 - `.github/workflows/uas-test.yml`: workflow kompilasi dan pengujian otomatis.
 
 ## Perbandingan ringkas
@@ -38,13 +41,15 @@ Pada Windows, ganti output menjadi `pengiriman.exe` lalu jalankan `.\pengiriman.
 Setiap perubahan pada branch `main` menjalankan workflow GitHub Actions. Workflow:
 1. Mengompilasi source UAS.
 2. Menjalankan smoke test UAS dengan contoh paket PK-UAS-001.
-3. Mengompilasi dan menjalankan source referensi UTS dari repository sumber.
-4. Membuat gambar SVG dari keluaran terminal aktual.
-5. Menyimpan gambar di `assets/screenshots/` agar dapat ditampilkan pada GitHub Pages.
+3. Memasukkan dan memeriksa 10 objek dengan variasi zona, layanan, asuransi, dan dimensi.
+4. Menguji kondisi daftar kosong serta penolakan objek ke-51 pada batas 50 objek.
+5. Membuat gambar SVG dari keluaran terminal aktual dan menyimpannya di `assets/screenshots/` untuk GitHub Pages.
 
 Bukti gambar:
-- [Keluaran eksekusi UTS](assets/screenshots/uts-reference-run.svg)
-- [Keluaran smoke test UAS](assets/screenshots/uas-smoke-test.svg)
+- [Keluaran eksekusi UTS (arsip bukti)](assets/screenshots/uts-reference-run.svg)
+- [Smoke test UAS — 10 objek](assets/screenshots/uas-smoke-test-10-paket.svg)
+- [Kondisi array kosong](assets/screenshots/uas-kondisi-array-kosong.svg)
+- [Kondisi kapasitas penuh](assets/screenshots/uas-kondisi-array-penuh.svg)
 
 ## Repository sumber
 [Repository UTS asal](https://github.com/jetrofabian28/Sistem-Perhitungan-Biaya-Pengiriman-Paket)
